@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbf8f4" />
+  <title>Cursos online | Lula Beauty Studio</title>
+  <meta name="description" content="Maqueta de demostración para los cursos online de Lula Beauty Studio." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .demo-flag {
+      display: flex;
+      justify-content: center;
+      padding: .55rem 1rem;
+      background: #f4e9e8;
+      color: #6b3b4e;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase
+    }
+
+    .learning-hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3.5rem, 8vw, 7rem) 0;
+      background: linear-gradient(115deg, #fbf8f4 0%, #f6ebeb 100%)
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem)
+    }
+
+    .learning-copy h1 {
+      max-width: 11ch;
+      margin: .8rem 0 1.1rem;
+      font-size: clamp(3rem, 6.2vw, 5.6rem)
+    }
+
+    .learning-copy h1 em {
+      color: var(--rose);
+      font-style: italic
+    }
+
+    .learning-copy>p {
+      max-width: 48ch;
+      color: var(--muted);
+      font-size: 1.05rem
+    }
+
+    .learning-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.6rem
+    }
+
+    .learning-visual {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      border-radius: 48% 48% 18px 18px;
+      box-shadow: var(--shadow);
+      background: #e8d9d8
+    }
+
+    .learning-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%
+    }
+
+    .visual-stamp {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      display: grid;
+      place-items: center;
+      width: 105px;
+      height: 105px;
+      border: 1px solid #ffffffbd;
+      border-radius: 50%;
+      background: #4b283fd9;
+      color: white;
+      text-align: center;
+      font: italic 1rem var(--serif);
+      transform: rotate(8deg)
+    }
+
+    .learning-points {
+      background: #fffdfa;
+      border-block: 1px solid var(--line)
+    }
+
+    .learning-points .proof-grid {
+      padding: .9rem 0
+    }
+
+    .learning-points .proof-num {
+      font-size: 1.3rem
+    }
+
+    .learning-section {
+      padding: clamp(3.5rem, 7vw, 6rem) 0
+    }
+
+    .course-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem
+    }
+
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fffdfa;
+      box-shadow: 0 12px 34px #4223320c;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow)
+    }
+
+    .course-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem
+    }
+
+    .course-symbol {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--blush);
+      color: var(--rose-dark)
+    }
+
+    .course-symbol svg {
+      width: 30px;
+      height: 30px
+    }
+
+    .course-kind {
+      padding: .35rem .65rem;
+      border-radius: 999px;
+      background: #f4e9e8;
+      color: var(--rose-dark);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .course-card h3 {
+      margin: 1.3rem 0 .55rem;
+      font-size: 1.5rem
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: .88rem
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin: .1rem 0 1.3rem
+    }
+
+    .course-meta span {
+      padding: .35rem .6rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .7rem
+    }
+
+    .course-card .button {
+      align-self: flex-start;
+      margin-top: auto
+    }
+
+    .aula-section {
+      background: var(--blush)
+    }
+
+    .aula-shell {
+      overflow: hidden;
+      border: 1px solid #e5d6d9;
+      border-radius: 22px;
+      background: #fffdfa;
+      box-shadow: var(--shadow)
+    }
+
+    .aula-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.35rem;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .aula-top strong {
+      color: var(--plum)
+    }
+
+    .demo-state {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .42rem .7rem;
+      border-radius: 999px;
+      background: #f3edf0;
+      color: var(--plum);
+      font-size: .7rem;
+      font-weight: 700
+    }
+
+    .demo-state:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rose)
+    }
+
+    .demo-state.is-open {
+      background: #e8f2e9;
+      color: #335a3e
+    }
+
+    .demo-state.is-open:before {
+      background: #4d9860
+    }
+
+    .aula-content {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 1.4rem;
+      padding: 1.35rem
+    }
+
+    .aula-summary {
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: #f8f1ef
+    }
+
+    .aula-summary h3 {
+      margin: .55rem 0 .6rem;
+      font-size: 1.55rem
+    }
+
+    .aula-summary p {
+      color: var(--muted);
+      font-size: .85rem
+    }
+
+    .aula-list {
+      display: grid;
+      gap: .65rem;
+      align-content: start
+    }
+
+    .lesson-row {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .8rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff
+    }
+
+    .lesson-number {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--rose-dark);
+      font-size: .75rem;
+      font-weight: 700
+    }
+
+    .lesson-copy {
+      min-width: 0;
+      flex: 1
+    }
+
+    .lesson-copy strong {
+      display: block;
+      font-size: .82rem
+    }
+
+    .lesson-copy small {
+      display: block;
+      color: var(--muted);
+      font-size: .7rem
+    }
+
+    .lesson-lock {
+      color: var(--muted);
+      font-size: 1rem
+    }
+
+    .lesson-play {
+      display: none;
+      color: #4d9860;
+      font-weight: 700
+    }
+
+    .is-open .lesson-lock {
+      display: none
+    }
+
+    .is-open .lesson-play {
+      display: block
+    }
+
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 1rem
+    }
+
+    .demo-note {
+      margin: .9rem 0 0;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.5
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem
+    }
+
+    .flow-card {
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdfa
+    }
+
+    .flow-step {
+      color: var(--gold);
+      font: italic 1.5rem var(--serif)
+    }
+
+    .flow-card h3 {
+      margin: .65rem 0 .4rem;
+      font-size: 1.15rem
+    }
+
+    .flow-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem
+    }
+
+    .payment-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem 1.1rem;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: #f7f1ed;
+      color: var(--plum);
+      font-size: .8rem;
+      font-weight: 600;
+      text-align: center
+    }
+
+    .payment-chip {
+      padding: .42rem .75rem;
+      border: 1px solid #e5d6d9;
+      border-radius: 999px;
+      background: white
+    }
+
+    .proposal-footnote {
+      padding: 1rem 1.4rem;
+      border-top: 1px solid var(--line);
+      background: #fffaf5;
+      color: var(--muted);
+      font-size: .72rem;
+      text-align: center
+    }
+
+    .proposal-callout {
+      max-width: 850px;
+      margin: 0 auto 1.3rem;
+      padding: .85rem 1rem;
+      border: 1px solid #eadcc7;
+      border-radius: 12px;
+      background: #fffbf3;
+      color: #695940;
+      font-size: .78rem;
+      text-align: center
+    }
+
+    .aula-summary label {
+      display: block;
+      margin: .75rem 0 .25rem;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700
+    }
+
+    .aula-summary input {
+      width: 100%;
+      min-height: 44px;
+      padding: .65rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font: inherit
+    }
+
+    .aula-summary button {
+      margin-top: .9rem
+    }
+
+    .course-select:disabled {
+      opacity: .62;
+      cursor: not-allowed
+    }
+
+    @media(max-width:800px) {
+      .learning-grid {
+        grid-template-columns: 1fr
+      }
+
+      .learning-visual {
+        min-height: 330px
+      }
+
+      .course-cards {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .aula-content {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:560px) {
+      .learning-hero {
+        padding: 3rem 0 3.4rem
+      }
+
+      .learning-copy h1 {
+        font-size: clamp(2.8rem, 13vw, 4rem)
+      }
+
+      .learning-visual {
+        min-height: 270px
+      }
+
+      .learning-points .proof-grid {
+        grid-template-columns: 1fr
+      }
+
+      .learning-points .proof-item {
+        justify-content: flex-start;
+        border: 0;
+        border-top: 1px solid var(--line);
+        padding: .7rem .2rem
+      }
+
+      .learning-points .proof-item:first-child {
+        border-top: 0
+      }
+
+      .course-cards,
+      .flow-grid {
+        grid-template-columns: 1fr
+      }
+
+      .course-card {
+        min-height: 0
+      }
+
+      .aula-top {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .aula-content {
+        padding: 1rem
+      }
+
+      .demo-controls .button {
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="demo-flag">Propuesta del aula online · La venta se activa al terminar la configuración</div>
+  <div class="topline">
+    <div class="wrap"><span>San Blas 5480 · CABA</span><span>Lula Beauty Studio · Cursos online</span></div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Lula, inicio"><span class="brand-mark">L</span><span><span
+            class="brand-word">LULA</span><span class="brand-tag">BEAUTY STUDIO</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="site-nav"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a
+          href="servicios.html">Servicios</a><a href="galeria.html">Galería</a><a href="cursos.html"
+          aria-current="page">Cursos</a><a class="nav-book" href="https://turnos.desarrollowebamir.com.ar/">Reservar
+          turno <span class="arrow">↗</span></a></nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="learning-hero">
+      <div class="wrap learning-grid">
+        <div class="learning-copy">
+          <span class="eyebrow">Aprendé a tu ritmo · Lula</span>
+          <h1>Una nueva técnica puede <em>abrirte camino.</em></h1>
+          <p>Cursos online de uñas, pestañas y cejas, con clases en video para aprender desde donde estés.</p>
+          <div class="learning-actions"><a class="button" href="#cursos">Explorar cursos <span
+                class="arrow">↓</span></a><a class="button button--light" href="#mi-cuenta">Mi cuenta</a></div>
+        </div>
+        <div class="learning-visual"><img src="assets/hero-manicure.png"
+            alt="Inspiración de manicura para los cursos de Lula"><span
+            class="visual-stamp">Aprender<br>·<br>Practicar</span></div>
+      </div>
+    </section>
+
+    <div class="learning-points">
+      <div class="wrap proof-grid">
+        <div class="proof-item"><span class="proof-num">01</span><span><strong>Clases en video</strong><span>Contenido
+              paso a paso</span></span></div>
+        <div class="proof-item"><span class="proof-num">02</span><span><strong>A tu ritmo</strong><span>Aprendé desde
+              donde estés</span></span></div>
+        <div class="proof-item"><span class="proof-num">03</span><span><strong>Acceso por 30 días</strong><span>Desde la
+              confirmación de tu pago</span></span></div>
+      </div>
+    </div>
+
+    <section class="learning-section" id="cursos">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow">Elegí por dónde empezar</span>
+          <h2>Cursos para hacer crecer tu talento</h2>
+          <p>Capacitaciones online creadas por Lula, para aprender a tu ritmo y consultar desde tu cuenta.</p>
+        </div>
+        <div class="proposal-callout">Cada curso tendrá precio propio y acceso por 30 días. La propuesta de estudio
+          incluye video introductorio, material PDF, examen y certificado.</div>
+        <div class="course-cards">
+          <article class="course-card">
+            <div class="course-card-top"><span class="course-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"
+                  fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path
+                    d="M9 22c-1-5-3-7-2-9 .7-1.2 2-.5 3 .8l2.6 3.2V8.5a1.5 1.5 0 0 1 3 0v7-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v8l1-3a1.5 1.5 0 0 1 2.8 1l-1.2 7c-.5 3.2-2.7 5.5-6 5.5h-3c-3.2 0-5.6-1.8-7.2-5z" />
+                  <path d="M13 4c.7-1 1.7-1.5 3-1.5M19 3c1.2.1 2.2.7 2.8 1.6" />
+                </svg></span><span class="course-kind">Uñas</span></div>
+            <h3>Técnica Dual System de uñas</h3>
+            <p>Video introductorio, documentación PDF, examen y certificado.</p>
+            <div class="course-meta"><span>Online</span><span>Acceso por 30 días</span><span>Precio a confirmar</span>
+            </div><button class="button button--small course-select" data-course="Técnica Dual System de uñas"
+              data-course-slug="tecnica-dual-system-unas" type="button" disabled>Precio y apertura próximamente</button>
+          </article>
+          <article class="course-card">
+            <div class="course-card-top"><span class="course-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"
+                  fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3.5 16s4.3-8 12.5-8 12.5 8 12.5 8-4.3 8-12.5 8S3.5 16 3.5 16Z" />
+                  <circle cx="16" cy="16" r="4" />
+                  <path d="M7 11 5 8m7-1-1-3m8 3 1-3m6 7 2-3" />
+                </svg></span><span class="course-kind">Pestañas</span></div>
+            <h3>Pestañas clásicas</h3>
+            <p>Video introductorio, documentación PDF, examen y certificado.</p>
+            <div class="course-meta"><span>Online</span><span>Acceso por 30 días</span><span>Precio a confirmar</span>
+            </div><button class="button button--small course-select" data-course="Pestañas clásicas"
+              data-course-slug="pestanas-clasicas" type="button" disabled>Precio y apertura próximamente</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning-section aula-section" id="mi-cuenta">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow">Tu espacio de aprendizaje</span>
+          <h2>Ingresá a tu cuenta</h2>
+          <p>Creá tu cuenta o iniciá sesión para consultar los cursos asociados a tu correo.</p>
+        </div>
+        <div class="aula-shell">
+          <div class="aula-content">
+            <form class="aula-summary" id="signup-form"><span class="course-kind">Nueva alumna</span>
+              <h3>Crear cuenta</h3><label for="signup-name">Nombre</label><input id="signup-name" name="name"
+                autocomplete="name" required maxlength="80"><label for="signup-email">Correo electrónico</label><input
+                id="signup-email" name="email" type="email" autocomplete="email" required><label
+                for="signup-password">Contraseña (mínimo 8 caracteres)</label><input id="signup-password"
+                name="password" type="password" autocomplete="new-password" minlength="8" required><button
+                class="button button--small" type="submit">Crear cuenta</button>
+            </form>
+            <form class="aula-summary" id="login-form"><span class="course-kind">Ya tengo cuenta</span>
+              <h3>Iniciar sesión</h3><label for="login-email">Correo electrónico</label><input id="login-email"
+                name="email" type="email" autocomplete="email" required><label
+                for="login-password">Contraseña</label><input id="login-password" name="password" type="password"
+                autocomplete="current-password" required><button class="button button--small"
+                type="submit">Ingresar</button><button class="button button--small button--light" id="logout-button"
+                type="button" hidden>Cerrar sesión</button>
+            </form>
+          </div>
+          <div class="proposal-footnote" id="account-status" role="status" aria-live="polite">Acceso de prueba pendiente
+            de configurar. Esta maqueta no procesa pagos todavía.</div>
+        </div>
+        <div class="aula-shell" id="student-dashboard" hidden style="margin-top:1rem">
+          <div class="aula-top"><strong>Mis cursos</strong><span class="demo-state is-open" id="student-email"></span>
+          </div>
+          <div class="aula-content">
+            <div id="student-courses" class="aula-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="learning-section" id="como-funciona">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow">Una experiencia simple</span>
+          <h2>Del pago al primer video</h2>
+          <p>Este es el recorrido propuesto para cada alumna.</p>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-card"><span class="flow-step">01</span>
+            <h3>Elegí tu curso</h3>
+            <p>Conocé el contenido y elegí la capacitación que querés hacer.</p>
+          </article>
+          <article class="flow-card"><span class="flow-step">02</span>
+            <h3>Pagá de forma segura</h3>
+            <p>Pagá en Mercado Pago con los medios disponibles, incluida tarjeta de crédito.</p>
+          </article>
+          <article class="flow-card"><span class="flow-step">03</span>
+            <h3>Entrá al aula</h3>
+            <p>Con el pago aprobado, se habilitan los videos del curso para tu cuenta.</p>
+          </article>
+        </div>
+        <div class="payment-strip"><span>Medios de pago propuestos:</span><span class="payment-chip">Mercado
+            Pago</span><span class="payment-chip">Tarjeta de crédito</span><span class="payment-chip">Acceso por 30
+            días</span></div>
+      </div>
+    </section>
+    <section class="cta-band"><span class="eyebrow">Lula Beauty Studio</span>
+      <h2>Aprendé algo nuevo, a tu ritmo.</h2>
+      <p>Conocé las novedades de los próximos cursos online.</p><a class="button" href="https://wa.me/5491138870516"
+        target="_blank" rel="noopener">Consultar por WhatsApp <span class="arrow">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="footer-brand" href="index.html">LULA</a>
+          <p>Belleza que se hereda.<br>San Blas 5480 · CABA</p>
+        </div>
+        <div>
+          <h3>Explorá</h3><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a
+            href="galeria.html">Galería</a><a href="cursos.html">Cursos</a>
+        </div>
+        <div>
+          <h3>Aprendé</h3><a href="#cursos">Uñas</a><a href="#cursos">Pestañas</a><a href="#cursos">Cejas</a>
+        </div>
+        <div>
+          <h3>Contacto</h3><a href="https://www.instagram.com/nails.lula/" target="_blank" rel="noopener">Instagram
+            ↗</a><a href="https://wa.me/5491138870516" target="_blank" rel="noopener">WhatsApp ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">Aula online en preparación · Consultá por disponibilidad de cursos.</div>
+    </div>
+  </footer>
+  <script src="site.js" defer></script>
+  <script type="module" src="cursos-app.js"></script>
+</body>
+
+</html>
